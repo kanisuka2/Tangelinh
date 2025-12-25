@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Merry Christmas Linh 🎄</title>
+
+<style>
+:root{
+  --pink:#ff6fae;
+  --gold:#ffd700;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",monospace;
+  background:linear-gradient(180deg,#120018,#000);
+  overflow:hidden;
+  text-align:center;
+  color:#fff;
+}
+
+/* ===== NỀN ĐỘNG ===== */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(255,0,120,.18),transparent 40%),
+    radial-gradient(circle at 80% 20%,rgba(0,200,255,.18),transparent 40%),
+    radial-gradient(circle at 50% 80%,rgba(255,200,0,.18),transparent 45%);
+  animation:bgMove 12s infinite alternate;
+  z-index:-2;
+}
+@keyframes bgMove{
+  to{filter:hue-rotate(60deg)}
+}
+
+/* ===== TIÊU ĐỀ ===== */
+h1{
+  margin-top:20px;
+  font-size:28px;
+  color:var(--pink);
+  text-shadow:0 0 20px var(--pink);
+}
+
+/* ===== CÂY THÔNG ===== */
+.tree{
+  margin-top:40px;
+  font-size:18px;
+  line-height:1.15;
+  white-space:pre;
+  cursor:pointer;
+  user-select:none;
+}
+.star{
+  font-size:34px;
+  color:var(--gold);
+  animation:starGlow 1.5s infinite alternate;
+}
+@keyframes starGlow{
+  from{text-shadow:0 0 10px var(--gold)}
+  to{text-shadow:0 0 35px var(--gold)}
+}
+.light{
+  animation:blink 1.2s infinite alternate;
+}
+@keyframes blink{
+  0%{color:red}
+  25%{color:hotpink}
+  50%{color:gold}
+  75%{color:cyan}
+  100%{color:lime}
+}
+
+/* ===== THÔNG ĐIỆP ===== */
+.message{
+  display:none;
+  margin-top:15px;
+  font-size:16px;
+  text-shadow:0 0 10px pink;
+}
+
+/* ===== INPUT ===== */
+input{
+  margin-top:10px;
+  padding:8px 14px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+
+/* ===== TUYẾT ===== */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+/* ===== TIM ===== */
+.heart{
+  position:fixed;
+  color:hotpink;
+  animation:float 3s linear forwards;
+}
+@keyframes float{
+  to{
+    transform:translateY(-120px) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* ===== PHÁO HOA ===== */
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:yellow;
+  animation:explode 1s linear forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+/* ===== NÚT BẬT NHẠC (PHÒNG iOS) ===== */
+#musicBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:10px 16px;
+  border-radius:30px;
+  border:none;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,120,150,.8);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<h1>🎄 Merry Christmas, Linh 🎄</h1>
+
+<div class="tree" onclick="showMessage()">
+<span class="star">⭐</span>
+            <span class="light">*</span>
+           <span class="light">***</span>
+          <span class="light">*****</span>
+         <span class="light">*******</span>
+        <span class="light">*********</span>
+       <span class="light">***********</span>
+      <span class="light">*************</span>
+             ||
+             ||
+</div>
+
+<div class="message" id="msg">
+💬 Chúc em giáng sinh an lành nhéee =]]]] 💖
+</div>
+
+<div>
+🎁 Gõ tên em rồi Enter:
+<br>
+<input id="nameInput" placeholder="Linh 💕">
+</div>
+
+<button id="musicBtn">🔊 Bật nhạc</button>
+
+<!-- 🎵 NHẠC GIÁNG SINH VUI -->
+<audio id="music" autoplay loop muted>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_43f1c8c0c3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+/* 💻 PC: mở là có nhạc */
+window.addEventListener("load",()=>{
+  music.play().then(()=>music.muted=false).catch(()=>{});
+});
+
+/* 📱 iOS: cần thao tác */
+musicBtn.onclick=()=>{
+  music.muted=false;
+  music.play();
+};
+
+/* Click nền cũng bật nhạc */
+document.body.addEventListener("click",()=>{
+  music.muted=false;
+  music.play();
+},{once:true});
+
+function showMessage(){
+  document.getElementById("msg").style.display="block";
+}
+
+/* ❄ TUYẾT */
+for(let i=0;i<60;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=8+Math.random()*14+"px";
+  s.style.opacity=Math.random();
+  s.style.animationDuration=3+Math.random()*5+"s";
+  document.body.appendChild(s);
+}
+
+/* ❤️ TIM + 🎆 PHÁO HOA */
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    for(let i=0;i<25;i++){
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤";
+      h.style.left=Math.random()*100+"vw";
+      h.style.top="70vh";
+      h.style.fontSize=14+Math.random()*16+"px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),3000);
+    }
+    for(let i=0;i<30;i++){
+      let f=document.createElement("div");
+      f.className="firework";
+      f.style.left="50vw";
+      f.style.top="40vh";
+      f.style.setProperty("--x",(Math.random()*500-250)+"px");
+      f.style.setProperty("--y",(Math.random()*500-250)+"px");
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
